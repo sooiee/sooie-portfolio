@@ -1,170 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sooie's Full-stack developer portfolio - Showcasing creativity through functional unique web experiences">
-    <meta name="keywords" content="web developer, software engineer, software developer, full-stack, portfolio, web design, frontend, backend">
-    <meta name="author" content="Sooie">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta name="description" content="Sooie's Full-stack developer portfolio - Showcasing creativity through functional unique web experiences" />
+      <meta name="keywords" content="web developer, software engineer, software developer, full-stack, portfolio, web design, frontend, backend" />
+      <meta name="author" content="Sooie" />
 
-    <title>sooie's space </title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<!---------------------------------------------------------------- BODY ------------------------------------------------------------>
-<body>
-    <!-- LOADING SCREEN -->
-     <div class="loading-screen" id="loading-screen">
-        <div class="loading-content">
+      <title>sooie's space</title>
+      <link rel="stylesheet" href="styles.css" />
+   </head>
+   <!---------------------------------------------------------------- BODY ------------------------------------------------------------>
+   <body>
+      <!-- LOADING SCREEN -->
+      <div class="loading-screen" id="loading-screen">
+         <div class="loading-content">
             <div class="loading-mascot">🌸place loading amnimation here🌸</div>
             <p class="loading-text">beep beep.....</p>
-        </div>
-     </div>
-    
-     <!-- FLOATING PARTICLES BACKGROUND -->
+         </div>
+      </div>
+
+      <!-- FLOATING PARTICLES BACKGROUND -->
       <div class="particles" id="particles"></div>
 
+      <!-- MAIN CONTAINER -->
+      <div class="page-wrapper">
+         <!-- centers everything on page -->
+         <div class="main-container">
+            <!-- main box with boarder and shadow -->
 
-     <!-- MAIN CONTAINER -->
-      <div class="page-wrapper"> <!-- centers everything on page -->
-        <div class="main-container"> <!-- main box with boarder and shadow -->
+            <!------------------------------------------------ HEADER SECTION ------------------------------------------------------->
+            <!-- HEADER -->
+            <header class="header">
+               <!-- MAC OS CONTROL BUTTONS in left corner (minimise, maximise and close) -->
 
+               <div class="browser-dots">
+                  <span class="dot dot-rose"></span>
+                  <span class="dot dot-amber"></span>
+                  <span class="dot dot-emerald"></span>
+               </div>
 
-     <!------------------------------------------------ HEADER SECTION ------------------------------------------------------->
-     <!-- HEADER -->
-       <header class="header">
+               <!---------- SEARCH CONTAINER ------------->
+               <div class="search-container">
+                  <svg><use href="#search-icon" width="16" height="16"></use></svg>
+                  <input type="text" class="search-input" id="search-input" placeholder="watchu lookin' for?" />
+               </div>
 
-        <!-- MAC OS CONTROL BUTTONS in left corner (minimise, maximise and close) -->
-        <div class="browser-dots">
-            <span class="dot dot-rose"></span>
-            <span class="dot dot-amber"></span>
-            <span class="dot dot-emerald"></span>
-        </div>
+               <!---------- NAVIGATION BAR -------------->
 
-      <!---------- SEARCH CONTAINER ------------->
-       <div class="search-container">
-         <svg><use href="#search-icon" width="16" height="16"></use></svg>
-         <input type="text" class="search-input" id="search-input" placeholder="watchu lookin' for?">
-       </div>
+               <!-- Use: GitHub Icon -->
+               <nav class="socials-nav">
+                  <a href="https://github.com/sooiee" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tooltip="GitHub">
+                     <svg><use href="#github-icon" width="18" height="18"></use></svg>
+                  </a>
+                  <!-- Use: LinkedIn Icon  -->
+                  <a href="https://linkedin.com/in/sooiecodes" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="LinkedIn">
+                     <svg><use href="#linkedin-icon" width="18" height="18"></use></svg>
+                  </a>
 
-       <!---------- NAVIGATION BAR -------------->
+                  <!-- Email Icon -->
+                  <a href="mailto:" class="icon-btn" aria-label="Email" data-tooltip="Email">
+                     <svg><use href="#email-icon" width="18" height="18"></use></svg>
+                  </a>
 
-        <!-- Use: GitHub Icon -->
-        <nav class="socials-nav">
-            <a href="https://github.com/sooiee" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tooltip="GitHub">
-                <svg><use href="#github-icon" width="18" height="18"></use></svg>
-            </a>
-        <!-- Use: LinkedIn Icon  -->
-            <a href="https://linkedin.com/in/sooiecodes" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="LinkedIn">
-                <svg><use href="#linkedin-icon" width="18" height="18"></use></svg>
-            </a>
+                  <!-- Button: Dark & Light Mode-->
+                  <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" data-tooltip="Toggle theme">
+                     <svg><use href="#moon-icon" width="18" height="18"></use></svg>
+                     <svg><use href="#sun-icon" width="18" height="18"></use></svg>
+                  </button>
+               </nav>
+            </header>
 
-        <!-- Email Icon -->
-            <a href="mailto:" class="icon-btn" aria-label="Email" data-tooltip="Email">
-                <svg><use href="#email-icon" width="18" height="18"></use></svg>
-            </a>
+            <!-- PROGRESS BAR -->
+            <div class="scroll-progress" id="scroll-progress"></div>
 
-            <!-- Button: Dark & Light Mode-->
-            <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" data-tooltip="Toggle theme">
-                <svg><use href="#moon-icon" width="18" height="18"></use></svg>
-                <svg><use href="#sun-icon" width="18" height="18"></use></svg>
-            </button>
-        </nav>
+            <!-------------------------------------------- MAIN CONTENT ---------------------------------------------------->
+            <main class="content">
+               <!-- MASCOT WITH SPEECH BUBBLE -->
+               <div class="mascot-wrapper">
+                  <div class="mascot" id="mascot">🧸</div>
+                  <div class="speech-bubble" id="speech-bubble">Click me!</div>
+               </div>
 
-      </header>
-    
-     
+               <!-- HERO SECTION WITH TYPING ANIMATION -->
+               <section class="hero" data-aos="fade-up"> <!-- data-aos-fade-up: animation trigger~ fades in from bottom when scrolling -->
 
-     <!-- PROGRESS BAR -->
-      
+                  <h1 class="hero-title">Welcome to my</h1>
+                  <h2 class="hero-subtitle">cosy corner</h2>
 
+                  <p class="hero-description">
+                     <span class="typing-text" id="typing-text"></span>
+                     <!-- typing text:JavaScript fills this with text that types out -->
+                     <span class="cursor"></span>
+                     <!-- cursor: Blinking vertical line ~ like old computer terminals -->
+                  </p>
 
+                  <!-- MAIN NAVIGATION SEECTION -->
+                  <nav class="main-nav">
+                     <a href="#home" class="nav-link active">home</a>
+                     <span class="nav-separator">|</span>
+                     <a href="#about" class="nav-link">about</a>
+                     <span class="nav-separator">|</span>
+                     <a href="#projects" class="nav-link">projects</a>
+                     <span class="nav-separator">|</span>
+                     <a href="#contact" class="nav-link">contact</a>
+                  </nav>
 
+               </section>
 
-    <!-------------------------------------------- MAIN CONTENT ---------------------------------------------------->
+               <!-- GRID LAYOUT WITH PARALLAX -->
+                <div class="grid-container" data-aos="fade-up" data-aos-delay="100"> <!-- waits 100ms before animation plays --> 
+               <!-- Large image with hover effect -->
+                <div class="grid-large parallax-item"> <!-- parallax-item:moves slower than scroll for depth effect -->
+                    <div class="image-card image-card-hover">
+                        <div class="image-placeholder large">
+                            <span class="emoji-large">🌸</span>
+                            <div class="image-overlay"> <!-- dark overlay that appears on hover -->
+                                <p class="overlay-text">Creating with love</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
+               <!-- RIGHT COLLUMN -->
+                <div class="grid-right">
+               <!-- TOP IMAGE -->
+                <div class="image-card image-card-hover" data-aos="fade-left" data-aos-delay="200"> <!-- fade-left: Slides in from the right side -->
+                    <div class="image-placeholder medium">
+                        <span class="emoji-medium">🌿</span>
+                    </div>
+                </div>
 
-    <!-- MASCOT WITH SPEECH BUBBLE -->
+               <!-- THREE ICON CARDS WITH PULSE EFFECT -->
+                
 
+               <!-- BOTTOM IMAGES -->
 
+               <!------------------------------------------------------------------------------------------------>
 
-    <!-- HERO SECTION WITH TYPING ANIMATION -->
+               <!------------------ SKILLS SECTION ------------------------->
 
+               <!-- PHOTO GRID & QUOTE -->
 
-    <!-- GRID LAYOUT WITH PARALLAX EFFECT -->
+               <!-- PROJECTS SECTION WITH FILTERS -->
 
-    <!-- LARGE IMAGE WITH HOVER EFFECT -->
+               <!-- BOTTOM STATS & VIBE SELECTOR -->
 
-    <!-- RIGHT COLLUMN -->
+               <!-- BACK TO THE TOP BUTTON -->
+            </main>
+         </div>
+      </div>
 
-    <!-- TOP IMAGE -->
+      <!------------------------------------------------------------------------------------------------->
 
-    <!-- THREE ICON CARDS WITH PULSE EFFECT -->
+      <!-- MODALS -->
 
-    <!-- BOTTOM IMAGES -->
-
-
-
-    <!------------------------------------------------------------------------------------------------>
-
-    <!------------------ SKILLS SECTION ------------------------->
-
-
-    <!-- PHOTO GRID & QUOTE -->
-
-
-    <!-- PROJECTS SECTION WITH FILTERS -->
-
-
-    <!-- BOTTOM STATS & VIBE SELECTOR -->
-
-
-    <!-- BACK TO THE TOP BUTTON -->
-
-
-    <!------------------------------------------------------------------------------------------------->
-
-    <!-- MODALS -->
-
-
-
-
-
-
-
-    <!-- SVGS: -->
-     <!-- Search Icon-->
-      <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
-        <symbol id="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <!-- SVGS: -->
+      <!-- Search Icon-->
+      <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+         <symbol id="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35" ></path>
-        </symbol>
-      
+            <path d="m21 21-4.35-4.35"></path>
+         </symbol>
 
+         <!-- GitHub Icon-->
+         <symbol id="github-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+               d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+            ></path>
+         </symbol>
 
-      <!-- GitHub Icon-->
-        <symbol id="github-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-        </symbol>
-      
-
-      <!-- LinkedIn Icon -->
-        <symbol id="linkedin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+         <!-- LinkedIn Icon -->
+         <symbol id="linkedin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
             <rect x="2" y="9" width="4" height="12"></rect>
             <circle cx="4" cy="4" r="2"></circle>
-        </symbol>
-      
+         </symbol>
 
-
-      <!-- Email Icon -->
-        <symbol id="email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+         <!-- Email Icon -->
+         <symbol id="email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
             <polyline points="22,6 12,13 2,6"></polyline>
-        </symbol>
-      
+         </symbol>
 
-      <!-- Light Mode Icon -->
-        <symbol id="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+         <!-- Light Mode Icon -->
+         <symbol id="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -174,17 +194,15 @@
             <line x1="21" y1="12" x2="23" y2="12"></line>
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </symbol>
+         </symbol>
 
-      <!-- Dark Mode Icon -->
-        <symbol id="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+         <!-- Dark Mode Icon -->
+         <symbol id="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </symbol>
+         </symbol>
       </svg>
 
-
-    <!-- SCRIPTS -->
-     <script src="script.js"></script>
-</body>
-
+      <!-- SCRIPTS -->
+      <script src="script.js"></script>
+   </body>
 </html>
