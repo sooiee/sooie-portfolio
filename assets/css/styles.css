@@ -1,7 +1,9 @@
 /* :root - Defines global CSS variables that can be used throughout the stylesheet */
 :root {
-    /* SAKURA THEME - LIGHT MODE (Default) - Pink/Rose color scheme 
-    -----------------------------------------------------------------*/
+    /* =========================================================================================================
+        SAKURA THEME - LIGHT MODE (Default) - Pink/Rose color scheme 
+       ========================================================================================================= */
+
     /* Background gradients - Creates the soft gradient background on the body */
     --bg-gradient-start: #ffe4e1;  /* Lightest pink - top of gradient */
     --bg-gradient-mid: #fff5f7;    /* Very light pink - middle of gradient */
@@ -44,5 +46,62 @@
     /* Typography - font families used throughout the site */
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;  /* Clean modern font for body text Inter main font others a fall back, some being OS specific defaults */
     --font-cursive: 'Satisfy', cursive;  /* Handwritten/script font for titles and decorative text */
+}
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------ */
+/* DARK MODE OVERRIDE - AUTOMATIC - activates when user's OS is in dark mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Dark backgrounds - reversed from light mode */
+        --bg-gradient-start: #1c1917;  /* Very dark brown - replaces light pink */
+        --bg-gradient-mid: #292524;    /* Dark brown - middle gradient */
+        --bg-gradient-end: #1c1917;    /* Very dark brown - bottom gradient */
+        --bg-main: #1c1917;            /* Very dark brown - main container */
+        
+        /* Dark mode borders - deeper pink to stand out on dark background */
+        --border-color: #be185d;       /* Deep pink - more vibrant for contrast */
+        
+        /* Dark mode header - darker pink tones */
+        --header-gradient-start: #831843;  /* Dark pink - left side */
+        --header-gradient-end: #9f1239;    /* Dark pink - right side */
+        
+        /* Dark navigation background */
+        --nav-bg: rgba(131, 24, 67, 0.6);  /* Dark pink with 60% opacity */
+        
+        /* Dark mode accents - lighter pink for visibility */
+        --accent-color: #f9a8d4;       /* Light pink - easier to see on dark */
+        --accent-hover: #fbcfe8;       /* Lighter pink - hover state */
+        --icon-color: #f9a8d4;         /* Light pink - icon color */
+        
+        /* Dark mode text - reversed from light mode */
+        --text-primary: #fafaf9;       /* Off-white - main text */
+        --text-secondary: #d6d3d1;     /* Light gray - secondary text */
+        --text-tertiary: #a8a29e;      /* Medium gray - tertiary text */
+        
+        /* Dark mode cards */
+        --card-bg: #292524;            /* Dark brown - cards */
+        --card-bg-secondary: #44403c;  /* Medium brown - secondary cards */
+    }
+}
+/* ------------------------------------------------------------------------------------------------------------------ */
+/* .dark-mode class - Applied via JavaScript when user clicks theme toggle */
+/* Same as @media dark mode, but controlled manually */
+.dark-mode {
+    --bg-gradient-start: #1c1917;
+    --bg-gradient-mid: #292524;
+    --bg-gradient-end: #1c1917;
+    --bg-main: #1c1917;
+    --border-color: #be185d;
+    --header-gradient-start: #831843;
+    --header-gradient-end: #9f1239;
+    --nav-bg: rgba(131, 24, 67, 0.6);
+    --accent-color: #f9a8d4;
+    --accent-hover: #fbcfe8;
+    --icon-color: #f9a8d4;
+    --text-primary: #fafaf9;
+    --text-secondary: #d6d3d1;
+    --text-tertiary: #a8a29e;
+    --card-bg: #292524;
+    --card-bg-secondary: #44403c;
 }
 
