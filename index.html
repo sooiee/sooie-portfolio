@@ -42,7 +42,7 @@
 
                <!---------- SEARCH CONTAINER ------------->
                <div class="search-container">
-                  <svg><use href="#search-icon" width="16" height="16"></use></svg>
+                  <svg width="16" height="16"><use href="#search-icon"></use></svg>
                   <input type="text" class="search-input" id="search-input" placeholder="watchu lookin' for?" />
                </div>
 
@@ -51,22 +51,22 @@
                <!-- Use: GitHub Icon -->
                <nav class="socials-nav">
                   <a href="https://github.com/sooiee" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="GitHub" data-tooltip="GitHub">
-                     <svg><use href="#github-icon" width="18" height="18"></use></svg>
+                     <svg width="18" height="18"><use href="#github-icon"></use></svg>
                   </a>
                   <!-- Use: LinkedIn Icon  -->
                   <a href="https://linkedin.com/in/sooiecodes" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-tooltip="LinkedIn">
-                     <svg><use href="#linkedin-icon" width="18" height="18"></use></svg>
+                     <svg width="18" height="18"><use href="#linkedin-icon"></use></svg>
                   </a>
 
                   <!-- Email Icon -->
                   <a href="mailto:" class="icon-btn" aria-label="Email" data-tooltip="Email">
-                     <svg><use href="#email-icon" width="18" height="18"></use></svg>
+                     <svg width="18" height="18"><use href="#email-icon"></use></svg>
                   </a>
 
                   <!-- Button: Dark & Light Mode-->
                   <button class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" data-tooltip="Toggle theme">
-                     <svg><use href="#moon-icon" width="18" height="18"></use></svg>
-                     <svg><use href="#sun-icon" width="18" height="18"></use></svg>
+                     <svg width="18" height="18"><use href="#moon-icon"></use></svg>
+                     <svg width="18" height="18"><use href="#sun-icon"></use></svg>
                   </button>
                </nav>
             </header>
@@ -140,7 +140,7 @@
                         <button class="icon-card icon-card-pulse" data-modal="about">
                            <!-- data-modal="about" - tells JS which modal to open-->
                            <div class="icon-wrapper">
-                              <svg><use href="#about-icon" width="24" height="24"></use></svg>
+                              <svg width="24" height="24"><use href="#about-icon"></use></svg>
                            </div>
                            <span>About</span>
                         </button>
@@ -148,7 +148,7 @@
                         <button class="icon-card icon-card-pulse" data-modal="projects">
                            <!-- data-modal="projects" - tells JS which modal to open-->
                            <div class="icon-wrapper">
-                              <svg><use href="#projects-icon" width="24" height="24"></use></svg>
+                              <svg width="24" height="24"><use href="#projects-icon"></use></svg>
                            </div>
                            <span>Projects</span>
                         </button>
@@ -156,7 +156,7 @@
                         <button class="icon-card icon-card-pulse" data-modal="contact">
                            <!-- data-modal="contact" - tells JS which modal to open-->
                            <div class="icon-wrapper">
-                              <svg><use href="#contact-icon" width="24" height="24"></use></svg>
+                              <svg width="24" height="24"><use href="#contact-icon"></use></svg>
                            </div>
                            <span>Contact</span>
                         </button>
@@ -180,13 +180,12 @@
                <section class="skills-section" data-aos="fade-up">
                   <h3 class="section-title">My Toolkit 🛠️</h3>
                   <div class="skills-grid">
-
                      <div class="skill-item" data-skill="HTML/CSS">
                         <div class="skill-icon">🎨</div>
                         <span>HTML/CSS</span>
                         <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
                      </div>
-                     
+
                      <div class="skill-item" data-skill="JavaScript">
                         <div class="skill-icon">⚡</div>
                         <span>JavaScript</span>
@@ -198,7 +197,7 @@
                         <span>Python</span>
                         <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
                      </div>
-                     
+
                      <div class="skill-item" data-skill="Django">
                         <div class="skill-icon">🎯</div>
                         <span>Django</span>
@@ -216,11 +215,36 @@
                         <span>PostgreSQL</span>
                         <div class="skill-bar"><div class="skill-progress" style="width: 82%"></div></div>
                      </div>
-
                   </div>
                </section>
 
                <!-- PHOTO GRID & QUOTE -->
+               <div class="photo-quote-section" data-aos="fade-up">
+                  <div class="photo-grid">
+                     <h3 class="section-title">my vibe 📸</h3>
+                     <div class="grid-3x3">
+                        <div class="grid-item grid-item-hover" data-tooltip="Nature">🌸</div>
+                        <div class="grid-item grid-item-hover" data-tooltip="Matcha">🍵</div>
+                        <div class="grid-item grid-item-hover" data-tooltip="Cozy">🧸</div>
+                        <div class="grid-item grid-item-hover" data-tooltip="Plants">🌿</div>
+                        <div class="grid-item grid-item-hover" data-tooltip="Love">💕</div>
+                        <div class="grid-item grid-item-hover" data-tooltip="Learning">📚</div>
+                        <div class="grid-item grid-item-hover" data-tooltip="Coffee">☕</div>
+                        <div class="grid-item grid-item-hover" data-tooltip="Culture">🎌</div>
+                        <div class="grid-item grid-item-hover" data-tooltip="Magic">✨</div>
+                     </div>
+                  </div>
+
+                  <div class="quote-section">
+                     <div class="quote-card" data-aos="fade-left">
+                        <p class="quote-label">my philosophy ✨</p>
+                        <p class="quote-text">"Once someone told me that all magic begins with love"</p>
+                        <svg class="heart-icon heart-beat" width="24" height="24"><use href="#heart-icon"></use></svg>
+                        <div class="quote-divider"></div>
+                        <p class="quote-description">I believe code should be as beautiful as the experiences it creates. Every project is a blend of creativity and functionality. 🌸</p>
+                     </div>
+                  </div>
+               </div>
 
                <!-- PROJECTS SECTION WITH FILTERS -->
 
@@ -299,6 +323,12 @@
          <symbol id="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
          </symbol>
+
+         <!-- Quote Card Heart Icon -->
+          <symbol id="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </symbol>                  
+ 
       </svg>
 
       <!-- SCRIPTS -->
