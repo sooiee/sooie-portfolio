@@ -83,7 +83,8 @@
                </div>
 
                <!-- HERO SECTION WITH TYPING ANIMATION -->
-               <section class="hero" data-aos="fade-up"> <!-- data-aos-fade-up: animation trigger~ fades in from bottom when scrolling -->
+               <section class="hero" data-aos="fade-up">
+                  <!-- data-aos-fade-up: animation trigger~ fades in from bottom when scrolling -->
 
                   <h1 class="hero-title">Welcome to my</h1>
                   <h2 class="hero-subtitle">cosy corner</h2>
@@ -105,75 +106,119 @@
                      <span class="nav-separator">|</span>
                      <a href="#contact" class="nav-link">contact</a>
                   </nav>
-
                </section>
 
                <!-- GRID LAYOUT WITH PARALLAX -->
-                <div class="grid-container" data-aos="fade-up" data-aos-delay="100"> <!-- waits 100ms before animation plays --> 
-               <!-- Large image with hover effect -->
-                <div class="grid-large parallax-item"> <!-- parallax-item:moves slower than scroll for depth effect -->
-                    <div class="image-card image-card-hover">
+               <div class="grid-container" data-aos="fade-up" data-aos-delay="100">
+                  <!-- waits 100ms before animation plays -->
+                  <!-- Large image with hover effect -->
+                  <div class="grid-large parallax-item">
+                     <!-- parallax-item:moves slower than scroll for depth effect -->
+                     <div class="image-card image-card-hover">
                         <div class="image-placeholder large">
-                            <span class="emoji-large">🌸</span>
-                            <div class="image-overlay"> <!-- dark overlay that appears on hover -->
-                                <p class="overlay-text">Creating with love</p>
-                            </div>
+                           <span class="emoji-large">🌸</span>
+                           <div class="image-overlay">
+                              <!-- dark overlay that appears on hover -->
+                              <p class="overlay-text">Creating with love</p>
+                           </div>
                         </div>
-                    </div>
-                </div>
+                     </div>
+                  </div>
 
-               <!-- RIGHT COLLUMN -->
-                <div class="grid-right">
-               <!-- TOP IMAGE -->
-                <div class="image-card image-card-hover" data-aos="fade-left" data-aos-delay="200"> <!-- fade-left: Slides in from the right side -->
-                    <div class="image-placeholder medium">
-                        <span class="emoji-medium">🌿</span>
-                    </div>
-                </div>
-
-               <!-- SECTION ICON CARDS WITH PULSE EFFECT -->
-                <div class="icon-cards" data-aos="fade-up" data-aos-delay="300">
-
-                    <button class="icon-card icon-card-pulse" data-modal="about"> <!-- data-modal="about" - tells JS which modal to open-->
-                        <div class="icon-wrapper">
-                            <svg><use href="#about-icon" width="24" height="24"></use></svg> 
+                  <!-- RIGHT COLLUMN -->
+                  <div class="grid-right">
+                     <!-- TOP IMAGE -->
+                     <div class="image-card image-card-hover" data-aos="fade-left" data-aos-delay="200">
+                        <!-- fade-left: Slides in from the right side -->
+                        <div class="image-placeholder medium">
+                           <span class="emoji-medium">🌿</span>
                         </div>
-                        <span>About</span>
-                    </button>
+                     </div>
 
-                    <button class="icon-card icon-card-pulse" data-modal="projects"> <!-- data-modal="projects" - tells JS which modal to open-->
-                        <div class="icon-wrapper">
-                            <svg><use href="#projects-icon" width="24" height="24"></use></svg> 
+                     <!-- SECTION ICON CARDS WITH PULSE EFFECT -->
+                     <div class="icon-cards" data-aos="fade-up" data-aos-delay="300">
+                        <button class="icon-card icon-card-pulse" data-modal="about">
+                           <!-- data-modal="about" - tells JS which modal to open-->
+                           <div class="icon-wrapper">
+                              <svg><use href="#about-icon" width="24" height="24"></use></svg>
+                           </div>
+                           <span>About</span>
+                        </button>
+
+                        <button class="icon-card icon-card-pulse" data-modal="projects">
+                           <!-- data-modal="projects" - tells JS which modal to open-->
+                           <div class="icon-wrapper">
+                              <svg><use href="#projects-icon" width="24" height="24"></use></svg>
+                           </div>
+                           <span>Projects</span>
+                        </button>
+
+                        <button class="icon-card icon-card-pulse" data-modal="contact">
+                           <!-- data-modal="contact" - tells JS which modal to open-->
+                           <div class="icon-wrapper">
+                              <svg><use href="#contact-icon" width="24" height="24"></use></svg>
+                           </div>
+                           <span>Contact</span>
+                        </button>
+                     </div>
+
+                     <!-- BOTTOM IMAGES -->
+                     <div class="bottom-images" data-aos="fade-left" data-aos-delay="400">
+                        <div class="image-card image-card-hover">
+                           <div class="image-placeholder small">☕</div>
                         </div>
-                        <span>Projects</span>
-                    </button>
-
-                    <button class="icon-card icon-card-pulse" data-modal="contact"> <!-- data-modal="contact" - tells JS which modal to open-->
-                        <div class="icon-wrapper">
-                            <svg><use href="#contact-icon" width="24" height="24"></use></svg> 
+                        <div class="image-card image-card-hover">
+                           <div class="image-card-placeholder small">🧸</div>
                         </div>
-                        <span>Contact</span>
-                    </button>
-
-                </div>
-                
-
-               <!-- BOTTOM IMAGES -->
-                <div class="bottom-images" data-aos="fade-left" data-aos-delay="400">
-
-                    <div class="image-card image-card-hover">
-                        <div class="image-placeholder small">☕</div>
-                    </div>
-                    <div class="image-card image-card-hover">
-                        <div class="image-card-placeholder small">🧸</div>
-                    </div>
-                </div>
-            </div>
-         </div>
+                     </div>
+                  </div>
+               </div>
 
                <!------------------------------------------------------------------------------------------------>
 
                <!------------------ SKILLS SECTION ------------------------->
+               <section class="skills-section" data-aos="fade-up">
+                  <h3 class="section-title">My Toolkit 🛠️</h3>
+                  <div class="skills-grid">
+
+                     <div class="skill-item" data-skill="HTML/CSS">
+                        <div class="skill-icon">🎨</div>
+                        <span>HTML/CSS</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 95%"></div></div>
+                     </div>
+                     
+                     <div class="skill-item" data-skill="JavaScript">
+                        <div class="skill-icon">⚡</div>
+                        <span>JavaScript</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%"></div></div>
+                     </div>
+
+                     <div class="skill-item" data-skill="Python">
+                        <div class="skill-icon">🐍</div>
+                        <span>Python</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%"></div></div>
+                     </div>
+                     
+                     <div class="skill-item" data-skill="Django">
+                        <div class="skill-icon">🎯</div>
+                        <span>Django</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%"></div></div>
+                     </div>
+
+                     <div class="skill-item" data-skill="Git">
+                        <div class="skill-icon">🌿</div>
+                        <span>Git</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 88%"></div></div>
+                     </div>
+
+                     <div class="skill-item" data-skill="PostgreSQL">
+                        <div class="skill-icon">🗄️</div>
+                        <span>PostgreSQL</span>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 82%"></div></div>
+                     </div>
+
+                  </div>
+               </section>
 
                <!-- PHOTO GRID & QUOTE -->
 
@@ -182,8 +227,6 @@
                <!-- BOTTOM STATS & VIBE SELECTOR -->
 
                <!-- BACK TO THE TOP BUTTON -->
-
-               
             </main>
          </div>
       </div>
@@ -193,9 +236,8 @@
       <!-- MODALS -->
 
       <!-- SVGS: -->
-      
-      <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
 
+      <svg xmlns="http://www.w3.org/2000/svg" style="display: none">
          <!-- Search Icon-->
          <symbol id="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="11" cy="11" r="8"></circle>
@@ -239,25 +281,24 @@
          <symbol id="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
          </symbol>
-      
+
          <!----------------------------------------------------------------------------------------------------------------->
          <!-- About Section Icon -->
          <symbol id="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
          </symbol>
-        
-        <!-- Project Section Icon -->
-        <symbol id="projects-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+         <!-- Project Section Icon -->
+         <symbol id="projects-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-        </symbol>
+         </symbol>
 
-        <!-- Contact Section Icon -->
-        <symbol id="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+         <!-- Contact Section Icon -->
+         <symbol id="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </symbol>
-
+         </symbol>
       </svg>
 
       <!-- SCRIPTS -->
