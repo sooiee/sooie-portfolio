@@ -250,22 +250,25 @@
                <section class="projects-section" id="projects" data-aos="fade-up">
                   <h3 class="section-title">things I've built 🌱</h3>
                   <div class="projects-grid">
-
-                     <div class="project-card rotate-right project-card-3d" data-category="web-app"> <!-- rotate-right/left: slighlty tilts card for visuals -->
+                     <div class="project-card rotate-right project-card-3d" data-category="web-app">
+                        <!-- rotate-right/left: slighlty tilts card for visuals -->
                         <div class="project-image project-pink">
                            <span class="project-emoji">🌸</span>
                            <div class="project-overlay">
-                              <button class="project-btn" data-project="blossom">View Details</button> <!-- data-project: identifes project for modal -->
+                              <button class="project-btn" data-project="blossom">View Details</button>
+                              <!-- data-project: identifes project for modal -->
                            </div>
                         </div>
                         <p class="project-title">Blossom Tasks</p>
                         <div class="project-tags">
-                           <span class="tag">Django</span> <!-- Tags used to show tech stack -->
+                           <span class="tag">Django</span>
+                           <!-- Tags used to show tech stack -->
                            <span class="tag">PostgreSQL</span>
                         </div>
                      </div>
 
-                     <div class="project-card rotate-left project-card-3d" data-category="web-app"> <!-- data-catagory: used to filter cards -->
+                     <div class="project-card rotate-left project-card-3d" data-category="web-app">
+                        <!-- data-catagory: used to filter cards -->
                         <div class="project-image project-green">
                            <span class="project-emoji">🍵</span>
                            <div class="project-overlay">
@@ -306,13 +309,47 @@
                            <span class="tag">SQLite</span>
                         </div>
                      </div>
-
                   </div>
                </section>
 
                <!-- BOTTOM STATS & VIBE SELECTOR -->
+               <div class="bottom-section" data-aos="fade-up">
+                  <div class="stat-card stat-card-animated">
+                     <p class="stat-label">lines of code</p>
+                     <p class="stat-value" data-target="12392">0</p>
+                  </div>
+
+                  <div class="vibe-selector">
+
+                     <div class="vibe-header">
+                        <span class="vibe-label">vibe selector</span>
+                        <span class="vibe-emoji" id="vibe-emoji">🌸</span>
+                     </div>
+
+                     <div class="vibe-track">
+                        <div class="vibe-progress" id="vibe-progress"></div> <!-- visual progress bar -->
+                        <input type="range" id="vibe-slider" min="0" max="2" step="1" value="0" class="vibe-input" aria-label="Vibe selector"/> <!-- vibe-input: actual range slider (invisible) -->
+                        <div class="vibe-thumb" id="vibe-thumb"></div> <!-- vibe-thumb: custom slider handle -->
+                     </div>
+
+                     <div class="vibe-labels"> <!-- labels show theme options -->
+                        <span>sakura 🌸</span>
+                        <span>matcha 🍵</span>
+                        <span>lavender 💜</span>
+                     </div>
+
+                  </div>
+
+                  <div class="stat-card stat-card-animated">
+                     <p class="stat-label">projects completed</p>
+                     <p class="stat-value" data-target="24">0</p>
+                  </div>
+               </div>
 
                <!-- BACK TO THE TOP BUTTON -->
+               <button class="back-to-top" id="back-to-top" aria-label="Back to top"> <!-- floating scroll to top button, appears after scrolling 200px down -->
+                  <svg width="24" height="24"><use href="#back-to-top-icon"></use></svg>
+               </button>
             </main>
          </div>
       </div>
@@ -320,6 +357,14 @@
       <!------------------------------------------------------------------------------------------------->
 
       <!-- MODALS -->
+      <div id="modal-overlay" class="modal-overlay">
+         <div class="modal modal-animated" id="modal-content">
+            <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+            <!-- modal-close: X button to close -->
+            <div id="modal-body"></div>
+            <!-- modal-body: JS inserts content here -->
+         </div>
+      </div>
 
       <!-- SVGS: -->
 
@@ -389,6 +434,12 @@
          <!-- Quote Card Heart Icon -->
          <symbol id="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+         </symbol>
+
+         <!-- Back to the top Icon -->
+         <symbol id="back-to-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
          </symbol>
       </svg>
 
