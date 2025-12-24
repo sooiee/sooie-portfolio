@@ -1,3 +1,48 @@
-.icon-btn svg {
-    display: block;
+/* :root - Defines global CSS variables that can be used throughout the stylesheet */
+:root {
+    /* SAKURA THEME - LIGHT MODE (Default) - Pink/Rose color scheme 
+    -----------------------------------------------------------------*/
+    /* Background gradients - Creates the soft gradient background on the body */
+    --bg-gradient-start: #ffe4e1;  /* Lightest pink - top of gradient */
+    --bg-gradient-mid: #fff5f7;    /* Very light pink - middle of gradient */
+    --bg-gradient-end: #fffbf0;    /* Cream/beige - bottom of gradient */
+    
+    /* Main backgrounds */
+    --bg-main: #ffffff;            /* Pure white - main container background */
+    
+    /* Borders */
+    --border-color: #fbbfc5;       /* Soft pink - border around main container */
+    
+    /* Header gradients */
+    --header-gradient-start: #ffc9d4;  /* Pink - left side of header gradient */
+    --header-gradient-end: #ffb3c6;    /* Darker pink - right side of header gradient */
+    
+    /* Navigation background - semi-transparent for glassmorphism effect */
+    --nav-bg: rgba(255, 245, 247, 0.8);  /* Light pink with 80% opacity */
+    
+    /* Accent colors - used for interactive elements, buttons, links */
+    --accent-color: #ec4899;       /* Hot pink - primary accent (buttons, links) */
+    --accent-hover: #db2777;       /* Darker pink - hover state for accent elements */
+    --icon-color: #ec4899;         /* Hot pink - icon color (matches accent) */
+    
+    /* Text colors - hierarchy from darkest to lightest */
+    --text-primary: #292524;       /* Very dark brown - main headings and important text */
+    --text-secondary: #57534e;     /* Medium brown - body text and descriptions */
+    --text-tertiary: #78716c;      /* Light brown - less important text, placeholders */
+    
+    /* Card backgrounds */
+    --card-bg: #ffffff;            /* Pure white - cards and elevated surfaces */
+    --card-bg-secondary: #fafafa;  /* Off-white - secondary cards, less prominent surfaces */
+    
+    /* Box shadows - multiple levels for depth hierarchy */
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1);          /* Tiny shadow - subtle elevation */
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);       /* Medium shadow - normal cards */
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);     /* Large shadow - prominent elements */
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);     /* Extra large - very elevated */
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);  /* Huge shadow - main container */
+    
+    /* Typography - font families used throughout the site */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;  /* Clean modern font for body text Inter main font others a fall back, some being OS specific defaults */
+    --font-cursive: 'Satisfy', cursive;  /* Handwritten/script font for titles and decorative text */
 }
+
