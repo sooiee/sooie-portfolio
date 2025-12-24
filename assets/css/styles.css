@@ -1,8 +1,8 @@
 /* :root - Defines global CSS variables that can be used throughout the stylesheet */
 :root {
-    /* =========================================================================================================
+    /* ==========================================================================================================================================================================
         SAKURA THEME - LIGHT MODE (Default) - Pink/Rose color scheme 
-       ========================================================================================================= */
+       ========================================================================================================================================================================== */
 
     /* Background gradients - Creates the soft gradient background on the body */
     --bg-gradient-start: #ffe4e1;  /* Lightest pink - top of gradient */
@@ -36,6 +36,7 @@
     --card-bg: #ffffff;            /* Pure white - cards and elevated surfaces */
     --card-bg-secondary: #fafafa;  /* Off-white - secondary cards, less prominent surfaces */
     
+/* ---------------------------------------------------------------------------------------------------------------------------------------------------------------- */
     /* Box shadows - multiple levels for depth hierarchy */
     --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1);          /* Tiny shadow - subtle elevation */
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);       /* Medium shadow - normal cards */
@@ -48,8 +49,10 @@
     --font-cursive: 'Satisfy', cursive;  /* Handwritten/script font for titles and decorative text */
 }
 
-/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------ */
-/* DARK MODE OVERRIDE - AUTOMATIC - activates when user's OS is in dark mode */
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------ 
+   DARK MODE OVERRIDE - AUTOMATIC - activates when user's OS is in dark mode 
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------------ */
+
 @media (prefers-color-scheme: dark) {
     :root {
         /* Dark backgrounds - reversed from light mode */
@@ -83,9 +86,11 @@
         --card-bg-secondary: #44403c;  /* Medium brown - secondary cards */
     }
 }
-/* ------------------------------------------------------------------------------------------------------------------ */
-/* .dark-mode class - Applied via JavaScript when user clicks theme toggle */
-/* Same as @media dark mode, but controlled manually */
+
+/* ------------------------------------------------------------------------------------------------------------------------------------------------------------------ 
+  .dark-mode class - Applied via JavaScript when user clicks theme toggle
+  Same as @media dark mode, but controlled manually 
+------------------------------------------------------------------------------------------------------------------------------------------------------------------ */
 .dark-mode {
     --bg-gradient-start: #1c1917;
     --bg-gradient-mid: #292524;
@@ -105,3 +110,76 @@
     --card-bg-secondary: #44403c;
 }
 
+/* ==========================================================================================================================================================================
+        MATCHA THEME - Green color scheme (activated via vibe slider position 1)
+   ========================================================================================================================================================================== */
+
+.theme-matcha {
+    /* Green backgrounds */
+    --bg-gradient-start: #d1fae5;  /* Mint green - light and fresh */
+    --bg-gradient-mid: #f0fdf4;    /* Very light green - almost white */
+    --bg-gradient-end: #f7fee7;    /* Pale yellow-green - warm */
+    
+    /* Green borders */
+    --border-color: #86efac;       /* Bright green - vibrant border */
+    
+    /* Green header */
+    --header-gradient-start: #a7f3d0;  /* Light green - left */
+    --header-gradient-end: #6ee7b7;    /* Brighter green - right */
+    
+    /* Green navigation */
+    --nav-bg: rgba(240, 253, 244, 0.8);  /* Light green with transparency */
+    
+    /* Green accents */
+    --accent-color: #10b981;       /* Emerald green - primary accent */
+    --accent-hover: #059669;       /* Darker green - hover state */
+    --icon-color: #10b981;         /* Emerald green - icons */
+}
+
+/* Matcha Dark Mode - Green theme in dark mode */
+.theme-matcha.dark-mode {
+    --border-color: #047857;           /* Deep green - dark mode border */
+    --header-gradient-start: #065f46;  /* Very dark green - header left */
+    --header-gradient-end: #047857;    /* Dark green - header right */
+    --nav-bg: rgba(6, 95, 70, 0.6);    /* Dark green navigation */
+    --accent-color: #6ee7b7;           /* Light green - visible on dark */
+    --accent-hover: #a7f3d0;           /* Lighter green - hover */
+    --icon-color: #6ee7b7;             /* Light green - icons */
+}
+
+/* ==========================================================================================================================================================================
+        LAVENDER THEME - Purple color scheme (activated via vibe slider position 2)
+   ========================================================================================================================================================================== */
+.theme-lavender {
+    /* Purple backgrounds */
+    --bg-gradient-start: #e9d5ff;  /* Light lavender */
+    --bg-gradient-mid: #ede9fe;    /* Very light purple */
+    --bg-gradient-end: #fce7f3;    /* Light pink-purple */
+    
+    /* Purple border */
+    --border-color: #c084fc;       /* Bright purple */
+    
+    /* Purple header */
+    --header-gradient-start: #e9d5ff;  /* Light lavender - left */
+    --header-gradient-end: #c7d2fe;    /* Light blue-purple - right */
+    
+    /* Purple navigation */
+    --nav-bg: rgba(233, 213, 255, 0.8);  /* Light purple with transparency */
+    
+    /* Purple accents */
+    --accent-color: #a855f7;       /* Vibrant purple - primary */
+    --accent-hover: #9333ea;       /* Darker purple - hover */
+    --icon-color: #a855f7;         /* Vibrant purple - icons */
+}
+
+/* -------------------------------------------------------------------------------------------------------------------------------------------------- 
+Lavender Dark Mode - Purple theme in dark mode
+---------------------------------------------------------------------------------------------------------------------------------------------------- */
+.theme-lavender.dark-mode {
+    --border-color: #7c3aed;           /* Deep purple - border */
+    --header-gradient-start: #6d28d9;  /* Dark purple - header left */
+    --header-gradient-end: #5b21b6;    /* Darker purple - header right */
+    --nav-bg: rgba(109, 40, 217, 0.6); /* Dark purple navigation */
+    --accent-color: #c084fc;           /* Light purple - visible on dark */
+    --accent-hover: #e9d5ff;           /* Very light purple - hover */
+    --icon-color: #c084fc;             /* Light purple - icons */
