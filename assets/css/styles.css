@@ -1,9 +1,12 @@
-/* :root - Defines global CSS variables that can be used throughout the stylesheet */
-:root {
+/* ===============================================================================================================================================================================
+    CSS GLOBAL CUSTOM PROPERTIES (Variables)
+   :root - Defines global CSS variables that can be used throughout the stylesheet
+   =============================================================================================================================================================================== */
+
     /* ==========================================================================================================================================================================
         SAKURA THEME - LIGHT MODE (Default) - Pink/Rose color scheme 
        ========================================================================================================================================================================== */
-
+:root {
     /* Background gradients - Creates the soft gradient background on the body */
     --bg-gradient-start: #ffe4e1;  /* Lightest pink - top of gradient */
     --bg-gradient-mid: #fff5f7;    /* Very light pink - middle of gradient */
@@ -91,11 +94,11 @@
   .dark-mode class - Applied via JavaScript when user clicks theme toggle
   Same as @media dark mode, but controlled manually 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------ */
-.dark-mode {
+.-dark-mode {
     --bg-gradient-start: #1c1917;
     --bg-gradient-mid: #292524;
     --bg-gradient-end: #1c1917;
-    --bg-main: #1c1917;
+    --bgmain: #1c1917;
     --border-color: #be185d;
     --header-gradient-start: #831843;
     --header-gradient-end: #9f1239;
@@ -111,7 +114,7 @@
 }
 
 /* ==========================================================================================================================================================================
-        MATCHA THEME - Green color scheme (activated via vibe slider position 1)
+    MATCHA THEME - Green color scheme (activated via vibe slider position 1)
    ========================================================================================================================================================================== */
 
 .theme-matcha {
@@ -148,7 +151,7 @@
 }
 
 /* ==========================================================================================================================================================================
-        LAVENDER THEME - Purple color scheme (activated via vibe slider position 2)
+    LAVENDER THEME - Purple color scheme (activated via vibe slider position 2)
    ========================================================================================================================================================================== */
 .theme-lavender {
     /* Purple backgrounds */
@@ -183,3 +186,1614 @@ Lavender Dark Mode - Purple theme in dark mode
     --accent-color: #c084fc;           /* Light purple - visible on dark */
     --accent-hover: #e9d5ff;           /* Very light purple - hover */
     --icon-color: #c084fc;             /* Light purple - icons */
+}
+
+/* ============================================================================================================================================================= */
+
+/*==========================================================================================================================================================================
+  KEYFRAME ANIMATIONS  
+========================================================================================================================================================================== */
+
+/* fade-in - Simple opacity fade from invisible to visible */
+@keyframes fade-in {
+    from { opacity: 0; }  /* Start invisible */
+    to { opacity: 1; }    /* End fully visible */
+}
+
+/* slide-up - Element slides up from below while fading in */
+@keyframes slide-up {
+    from {
+        opacity: 0;                  /* Start invisible */
+        transform: translateY(30px); /* Start 30px below normal position */
+    }
+    to {
+        opacity: 1;                  /* End fully visible */
+        transform: translateY(0);    /* End at normal position */
+    }
+}
+
+/* float - Gentle up and down floating motion (like a balloon) */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }   /* Start and end at normal position */
+    50% { transform: translateY(-20px); }      /* Middle of animation - 20px higher */
+}
+
+/* pulse - Subtle breathing/pulsing effect (grows and shrinks) */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }     /* Normal size at start and end */
+    50% { transform: scale(1.05); }       /* 5% larger in the middle */
+}
+
+/* heartbeat - Complex animation mimicking a real heartbeat rhythm */
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }     /* Normal size */
+    10%, 30% { transform: scale(0.9); }   /* Shrink (heart contracting) */
+    20%, 40%, 60%, 80% { transform: scale(1.1); }  /* Grow (heart pumping) */
+    50%, 70% { transform: scale(1.05); }  /* Slightly larger between beats */
+}
+
+/* shimmer - Moving shine effect (like light moving across a surface) */
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }   /* Start with shine off-screen left */
+    100% { background-position: 1000px 0; }  /* End with shine off-screen right */
+}
+
+/* bounce - Quick bouncing motion (up and down jump) */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }    /* Ground level */
+    50% { transform: translateY(-10px); }     /* 10px in the air */
+}
+
+/* blink - Cursor-style blinking (for typing animation) */
+@keyframes blink {
+    0%, 100% { opacity: 1; }  /* Visible */
+    50% { opacity: 0; }       /* Invisible */
+}
+
+
+/*==========================================================================================================================================================================
+    BASE STYLES 
+========================================================================================================================================================================== */
+/* Universal selector - applies to every element on the page */
+* {
+    margin: 0;              /* Remove default margins from all elements */
+    padding: 0;             /* Remove default padding from all elements */
+    box-sizing: border-box; /* Include padding and border in element's width/height calculations */
+}
+
+/* HTML element - the root of the document */
+html {
+    scroll-behavior: smooth;  /* Smooth scrolling when clicking anchor links (instead of instant jump) */
+}
+
+/* Body - the main container for all visible content */
+body {
+    font-family: var(--font-sans);  /* Use Inter font for all text by default */
+    
+    /* Three-color gradient background using CSS variables */
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+    
+    min-height: 100vh;         /* Minimum height of full viewport (screen height) */
+    padding: 1rem;             /* 16px padding around edges (1rem = 16px) */
+    transition: background 0.7s ease;  /* Smooth transition when theme changes (0.7 seconds) */
+    overflow-x: hidden;        /* Hide horizontal scrollbar (prevent left-right scrolling) */
+}
+
+/* All buttons - reset default button styling */
+button {
+    cursor: pointer;      /* Show pointer cursor on hover */
+    border: none;         /* Remove default border */
+    background: none;     /* Remove default background */
+    font-family: inherit; /* Use parent's font (not browser default button font) */
+}
+
+/* All input and textarea elements */
+input, textarea {
+    font-family: inherit; /* Use parent's font instead of default monospace */
+}
+
+/* All anchor/link elements */
+a {
+    text-decoration: none; /* Remove underline from links */
+    color: inherit;        /* Use parent's color instead of browser's blue */
+}
+
+
+
+
+/*==========================================================================================================================================================================
+    LOADING SCREEN 
+========================================================================================================================================================================== */
+/* Loading screen overlay - covers entire screen while page loads */
+.loading-screen {
+    position: fixed;  /* Fixed positioning - stays in place even when scrolling */
+    inset: 0;        /* Shorthand for top: 0, right: 0, bottom: 0, left: 0 - covers entire screen */
+    
+    /* Same gradient as body for seamless transition */
+    background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+    
+    display: flex;              /* Flexbox for centering content */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    z-index: 9999;  /* Very high z-index to appear above everything else */
+    
+    /* Smooth transitions for fading out */
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+/* Loading screen hidden state - applied when page finishes loading */
+.loading-screen.hidden {
+    opacity: 0;        /* Invisible */
+    visibility: hidden; /* Remove from layout (allows clicking through) */
+}
+
+/* Container for loading screen content */
+.loading-content {
+    text-align: center; /* Center the text */
+}
+
+/* Bouncing flower emoji during loading */
+.loading-mascot {
+    font-size: 4rem;           /* Very large (64px) */
+    animation: bounce 1s infinite;  /* Bounce animation, repeats forever */
+}
+
+/* "Loading magic..." text */
+.loading-text {
+    font-size: 1.25rem;          /* 20px */
+    color: var(--text-secondary); /* Medium gray/brown color */
+    font-weight: 300;            /* Light weight font */
+    margin-top: 1rem;            /* 16px space above text */
+}
+
+/* =======================================================================================================================================
+   PARTICLES
+   ======================================================================================================================================= */
+
+/* Container for floating particle emojis in background */
+.particles {
+    position: fixed;      /* Fixed - doesn't move when scrolling */
+    inset: 0;            /* Covers entire screen */
+    pointer-events: none; /* Allow clicking through particles (don't block clicks) */
+    z-index: 0;          /* Behind all other content */
+}
+
+/* Individual particle (emoji) - JavaScript creates these dynamically */
+.particle {
+    position: absolute;   /* Absolute positioning for random placement */
+    font-size: 1.5rem;   /* 24px emoji size */
+    opacity: 0.3;        /* Semi-transparent (30% visible) */
+    animation: float 6s infinite ease-in-out;  /* Gentle floating motion, repeats forever */
+}
+
+/* =======================================================================================================================================
+   SCROLL PROGRESS
+   ======================================================================================================================================= */
+
+/* Progress bar at top of page showing scroll position */
+.scroll-progress {
+    position: fixed;  /* Stays at top even when scrolling */
+    top: 0;          /* Aligned to top of screen */
+    left: 0;         /* Aligned to left edge */
+    right: 0;        /* Stretches to right edge */
+    
+    height: 3px;     /* Very thin bar */
+    background: var(--accent-color);  /* Pink color */
+    
+    transform-origin: 0%;  /* Scale from left edge (important for scaleX) */
+    transform: scaleX(0);  /* Start at 0 width (invisible) */
+    
+    z-index: 1000;   /* Above most content but below modals */
+    
+    transition: transform 0.1s ease;  /* Smooth width changes as you scroll */
+}
+
+/* =======================================================================================================================================
+   LAYOUT
+   ====================================================================================================================================== */
+
+/* Outer wrapper - constrains maximum width and centers content */
+.page-wrapper {
+    max-width: 1400px;  /* Never wider than 1400px (for large screens) */
+    margin: 0 auto;     /* Center horizontally (0 top/bottom, auto left/right) */
+    position: relative; /* For positioning children with absolute */
+    z-index: 1;        /* Above particles (z-index: 0) */
+}
+
+/* Main content container - the white/dark box with border */
+.main-container {
+    background: var(--bg-main);  /* White in light mode, dark in dark mode */
+    border-radius: 1.5rem;       /* 24px rounded corners */
+    box-shadow: var(--shadow-2xl);  /* Large shadow for depth */
+    border: 8px solid var(--border-color);  /* Thick colored border */
+    overflow: hidden;            /* Hide content that goes outside rounded corners */
+    transition: all 0.7s ease;   /* Smooth transition for theme changes */
+    animation: fadeIn 0.8s ease; /* Fade in when page loads */
+}
+
+/* Content area inside main container */
+.content {
+    padding: 2rem;      /* 32px padding on all sides */
+    position: relative; /* For positioning absolute children */
+}
+
+/* =======================================================================================================================================
+   AOS ANIMATIONS (Animate On Scroll)
+   ======================================================================================================================================= */
+
+/* All elements with data-aos attribute - start invisible */
+[data-aos] {
+    opacity: 0;  /* Invisible until scrolled into view */
+    
+    /* Smooth transitions for opacity and transform */
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Elements become visible when scrolled into view (JavaScript adds .aos-animate) */
+[data-aos].aos-animate {
+    opacity: 1;  /* Fully visible */
+}
+
+/* Fade up animation - element starts below and slides up */
+[data-aos="fade-up"] {
+    transform: translateY(30px);  /* Start 30px below normal position */
+}
+
+/* When animated, return to normal position */
+[data-aos="fade-up"].aos-animate {
+    transform: translateY(0);  /* Normal position */
+}
+
+/* Fade left animation - element starts to the right and slides left */
+[data-aos="fade-left"] {
+    transform: translateX(30px);  /* Start 30px to the right */
+}
+
+/* When animated, return to normal position */
+[data-aos="fade-left"].aos-animate {
+    transform: translateX(0);  /* Normal position */
+}
+
+/* =======================================================================================================================================
+   HEADER
+   ======================================================================================================================================= */
+
+/* Top header bar with search and social icons */
+.header {
+    /* Two-color gradient from left to right */
+    background: linear-gradient(to right, var(--header-gradient-start), var(--header-gradient-end));
+    
+    padding: 1rem 1.5rem;  /* 16px top/bottom, 24px left/right */
+    
+    display: flex;              /* Flexbox layout */
+    justify-content: space-between;  /* Space items apart (dots left, search center, icons right) */
+    align-items: center;        /* Vertically center all items */
+    gap: 1rem;                  /* 16px space between items */
+    
+    transition: all 0.7s ease;  /* Smooth transition for theme changes */
+}
+
+/* macOS-style window control dots (left corner) */
+.browser-dots {
+    display: flex;   /* Horizontal layout */
+    gap: 0.5rem;    /* 8px space between dots */
+}
+
+/* Individual dot (red, yellow, green) */
+.dot {
+    width: 0.75rem;   /* 12px wide */
+    height: 0.75rem;  /* 12px tall */
+    border-radius: 50%;  /* Perfect circle */
+    transition: transform 0.3s ease;  /* Smooth grow/shrink on hover */
+}
+
+/* Dot grows slightly on hover */
+.dot:hover {
+    transform: scale(1.2);  /* 20% larger */
+}
+
+/* Dot colors matching macOS window controls */
+.dot-rose { background: #fda4af; }    /* Red/pink - close button */
+.dot-amber { background: #fcd34d; }   /* Yellow - minimize button */
+.dot-emerald { background: #6ee7b7; } /* Green - maximize button */
+
+/* Search bar container */
+.search-container {
+    flex: 1;            /* Take up remaining space (grow to fill) */
+    max-width: 28rem;   /* But never wider than 448px */
+    position: relative; /* For absolutely positioning icon inside */
+}
+
+/* Search icon (magnifying glass) inside search bar */
+.search-icon {
+    position: absolute;  /* Position inside the input */
+    left: 1rem;         /* 16px from left edge */
+    top: 50%;           /* Vertically centered */
+    transform: translateY(-50%);  /* Adjust for perfect centering */
+    color: var(--text-tertiary);  /* Light gray color */
+    pointer-events: none;  /* Don't block clicks (let them pass through to input) */
+}
+
+/* Search input field */
+.search-input {
+    width: 100%;  /* Full width of container */
+    padding: 0.5rem 1rem 0.5rem 2.5rem;  /* 8px top/bottom, 40px left (for icon), 16px right */
+    
+    border-radius: 9999px;  /* Pill shape (fully rounded ends) */
+    background: var(--nav-bg);  /* Semi-transparent background */
+    backdrop-filter: blur(10px);  /* Glassmorphism blur effect */
+    
+    border: 2px solid transparent;  /* Invisible border (for focus state transition) */
+    
+    font-size: 0.875rem;  /* 14px text */
+    font-weight: 300;     /* Light weight */
+    color: var(--text-primary);  /* Dark text */
+    
+    transition: all 0.3s ease;  /* Smooth transitions for all properties */
+}
+
+/* Search input when focused (user clicks in it) */
+.search-input:focus {
+    outline: none;  /* Remove default browser outline */
+    border-color: var(--accent-color);  /* Pink border when focused */
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);  /* Subtle pink glow around input */
+}
+
+/* Placeholder text styling */
+.search-input::placeholder {
+    color: var(--text-tertiary);  /* Light gray for placeholder */
+}
+
+/* Social navigation (GitHub, LinkedIn, Email, Theme toggle) */
+.social-nav {
+    display: flex;        /* Horizontal layout */
+    gap: 0.75rem;        /* 12px space between icons */
+    align-items: center;  /* Vertically center icons */
+}
+
+/* Individual icon button */
+.icon-btn {
+    width: 2.5rem;   /* 40px wide */
+    height: 2.5rem;  /* 40px tall */
+    border-radius: 0.5rem;  /* 8px rounded corners */
+    
+    background: var(--nav-bg);  /* Semi-transparent background */
+    backdrop-filter: blur(10px);  /* Glassmorphism blur */
+    
+    display: flex;              /* Flexbox for centering icon */
+    align-items: center;        /* Center icon vertically */
+    justify-content: center;    /* Center icon horizontally */
+    
+    color: var(--icon-color);  /* Pink icon color */
+    
+    transition: all 0.3s ease;  /* Smooth transitions for all changes */
+    position: relative;  /* For positioning tooltip */
+}
+
+/* Icon button hover state */
+.icon-btn:hover {
+    transform: translateY(-3px) scale(1.05);  /* Lift up 3px and grow 5% */
+    box-shadow: var(--shadow-lg);  /* Add shadow when lifted */
+    background: var(--accent-color);  /* Pink background on hover */
+    color: white;  /* White icon on hover */
+}
+
+/* FIX: Remove spacing below SVG icons */
+.icon-btn svg {
+    display: block;  /* Prevents extra space below inline SVG */
+}
+
+/* Tooltip that appears below icon buttons on hover */
+.icon-btn[data-tooltip]::after {
+    content: attr(data-tooltip);  /* Get text from data-tooltip attribute */
+    
+    position: absolute;  /* Position relative to button */
+    top: 100%;          /* Below the button */
+    left: 50%;          /* Horizontally centered */
+    transform: translateX(-50%) translateY(8px);  /* Center and add 8px gap */
+    
+    background: var(--card-bg);  /* White/dark background */
+    color: var(--text-primary);  /* Dark/light text */
+    
+    padding: 0.5rem 0.75rem;  /* 8px top/bottom, 12px left/right */
+    border-radius: 0.5rem;    /* 8px rounded corners */
+    font-size: 0.75rem;       /* 12px text */
+    white-space: nowrap;      /* Don't wrap text to multiple lines */
+    
+    opacity: 0;  /* Start invisible */
+    pointer-events: none;  /* Don't block clicks */
+    
+    transition: opacity 0.3s ease, transform 0.3s ease;  /* Smooth fade and slide */
+    
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    z-index: 100;  /* Above other content */
+}
+
+/* Tooltip visible state on hover */
+.icon-btn[data-tooltip]:hover::after {
+    opacity: 1;  /* Fully visible */
+    transform: translateX(-50%) translateY(12px);  /* Slide down 4px more (total 12px gap) */
+}
+
+/* Theme toggle button (sun/moon icon) */
+.theme-toggle {
+    background: transparent;  /* No background (different from other icon buttons) */
+    margin-left: 0.5rem;     /* 8px extra space from other icons */
+}
+
+/* Hide both sun and moon icons by default */
+.sun-icon,
+.moon-icon {
+    display: none;  /* Hidden */
+}
+
+/* In light mode, show moon icon (so user can switch to dark) */
+body:not(.dark-mode) .moon-icon {
+    display: block;  /* Visible */
+}
+
+/* In dark mode, show sun icon (so user can switch to light) */
+.dark-mode .sun-icon {
+    display: block;  /* Visible */
+}
+
+/* =======================================================================================================================================
+   MASCOT
+   ======================================================================================================================================= */
+
+/* Wrapper for floating teddy bear mascot */
+.mascot-wrapper {
+    position: absolute;  /* Position anywhere in parent */
+    top: 2rem;          /* 32px from top */
+    left: 2rem;         /* 32px from left */
+    z-index: 10;        /* Above most content */
+}
+
+/* The teddy bear box */
+.mascot {
+    width: 6rem;   /* 96px wide */
+    height: 6rem;  /* 96px tall */
+    
+    /* Pink gradient background */
+    background: linear-gradient(135deg, #ffc9d4, #ffb3c6);
+    
+    border-radius: 1rem;  /* 16px rounded corners */
+    
+    display: flex;              /* Flexbox for centering emoji */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    font-size: 3rem;  /* 48px emoji */
+    cursor: pointer;  /* Show pointer when hovering */
+    
+    transform: rotate(3deg);  /* Slightly tilted for playful look */
+    
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    
+    transition: all 0.3s ease;  /* Smooth transitions */
+    
+    animation: float 3s ease-in-out infinite;  /* Gentle floating motion */
+}
+
+/* Mascot grows on hover */
+.mascot:hover {
+    transform: rotate(3deg) scale(1.1);  /* Keep rotation, grow 10% */
+}
+
+/* Speech bubble that appears when clicking mascot */
+.speech-bubble {
+    position: absolute;  /* Position relative to mascot-wrapper */
+    top: -2rem;         /* 32px above mascot */
+    left: 5rem;         /* 80px to the right (next to mascot) */
+    
+    background: var(--card-bg);  /* White/dark background */
+    color: var(--text-primary);  /* Dark/light text */
+    
+    padding: 0.5rem 0.75rem;  /* 8px top/bottom, 12px left/right */
+    border-radius: 1rem;      /* 16px rounded corners */
+    font-size: 0.875rem;      /* 14px text */
+    white-space: nowrap;      /* Don't wrap text */
+    
+    box-shadow: var(--shadow-md);  /* Shadow for depth */
+    
+    opacity: 0;  /* Start invisible */
+    transform: scale(0.8);  /* Start smaller */
+    
+    transition: all 0.3s ease;  /* Smooth transitions */
+    pointer-events: none;  /* Don't block clicks */
+}
+
+/* Speech bubble tail (triangle pointing to mascot) */
+.speech-bubble::after {
+    content: '';  /* Empty pseudo-element */
+    position: absolute;  /* Position relative to bubble */
+    left: -8px;  /* 8px outside left edge */
+    top: 50%;    /* Vertically centered */
+    transform: translateY(-50%);  /* Perfect vertical centering */
+    
+    /* CSS triangle trick using borders */
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;     /* Transparent top */
+    border-bottom: 8px solid transparent;  /* Transparent bottom */
+    border-right: 8px solid var(--card-bg);  /* Visible right side (creates triangle) */
+}
+
+/* Speech bubble visible state (when JavaScript adds .show) */
+.speech-bubble.show {
+    opacity: 1;         /* Fully visible */
+    transform: scale(1);  /* Normal size */
+}
+
+/* =======================================================================================================================================
+   HERO
+   ======================================================================================================================================= */
+
+/* Hero section - main welcome area */
+.hero {
+    text-align: center;  /* Center all text */
+    margin-bottom: 3rem;  /* 48px space below */
+    padding-top: 2rem;   /* 32px space above */
+}
+
+/* "Welcome to my" title */
+.hero-title {
+    font-size: 3rem;    /* 48px */
+    font-weight: 300;   /* Light weight */
+    color: var(--text-primary);  /* Dark text */
+    margin-bottom: 0.5rem;  /* 8px space below */
+    font-family: var(--font-cursive);  /* Handwritten font */
+    transition: color 0.7s ease;  /* Smooth color change for theme */
+    animation: slideUp 0.8s ease 0.2s both;  /* Slide up, 0.2s delay, keep final state */
+}
+
+/* "cozy corner" subtitle */
+.hero-subtitle {
+    font-size: 4rem;    /* 64px - larger than title */
+    font-weight: 700;   /* Bold */
+    
+    /* Gradient text effect (pink to yellow) */
+    background: linear-gradient(to right, #fbbfc5, #fda4af, #fcd34d);
+    -webkit-background-clip: text;  /* Clip background to text (webkit browsers) */
+    -webkit-text-fill-color: transparent;  /* Make text transparent to show gradient */
+    background-clip: text;  /* Standard property */
+    
+    margin-bottom: 1rem;  /* 16px space below */
+    font-family: var(--font-cursive);  /* Handwritten font */
+    animation: slideUp 0.8s ease 0.4s both;  /* Slide up, 0.4s delay */
+}
+
+/* Green gradient for matcha theme */
+.theme-matcha .hero-subtitle {
+    background: linear-gradient(to right, #86efac, #6ee7b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Purple gradient for lavender theme */
+.theme-lavender .hero-subtitle {
+    background: linear-gradient(to right, #c084fc, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Container for typing text and cursor */
+.hero-description {
+    font-size: 1.125rem;  /* 18px */
+    color: var(--text-secondary);  /* Medium gray */
+    margin-bottom: 2rem;  /* 32px space below */
+    min-height: 2rem;     /* 32px minimum height (prevents layout shift) */
+    animation: slideUp 0.8s ease 0.6s both;  /* Slide up, 0.6s delay */
+}
+
+/* Blinking cursor after typing text */
+.cursor {
+    animation: blink 1s infinite;  /* Blink on/off every second */
+}
+
+/* Navigation links (home | about | projects | contact) */
+.main-nav {
+    display: flex;              /* Horizontal layout */
+    justify-content: center;    /* Center horizontally */
+    align-items: center;        /* Vertically align items */
+    gap: 2rem;                  /* 32px space between links */
+    
+    font-size: 0.875rem;  /* 14px text */
+    font-weight: 300;     /* Light weight */
+    color: var(--text-tertiary);  /* Light gray */
+    
+    flex-wrap: wrap;  /* Wrap to multiple lines on small screens */
+    
+    animation: slideUp 0.8s ease 0.8s both;  /* Slide up, 0.8s delay */
+}
+
+/* Individual navigation link */
+.nav-link {
+    transition: all 0.3s ease;  /* Smooth transitions */
+    position: relative;  /* For absolutely positioning underline */
+    padding: 0.25rem 0;  /* 4px top/bottom padding (for underline space) */
+}
+
+/* Underline effect - starts at 0 width */
+.nav-link::after {
+    content: '';  /* Empty pseudo-element */
+    position: absolute;  /* Position relative to link */
+    bottom: 0;    /* At bottom of link */
+    left: 0;      /* Start from left */
+    right: 0;     /* Stretch to right */
+    
+    height: 2px;  /* 2px thick line */
+    background: var(--accent-color);  /* Pink underline */
+    
+    transform: scaleX(0);  /* Start at 0 width (invisible) */
+    transition: transform 0.3s ease;  /* Smooth width change */
+}
+
+/* Link on hover or active state */
+.nav-link:hover,
+.nav-link.active {
+    color: var(--accent-color);  /* Pink text */
+}
+
+/* Underline grows to full width on hover or active */
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);  /* Full width (100%) */
+}
+
+/* =======================================================================================================================================
+   GRID
+   ======================================================================================================================================= */
+
+/* Main grid container for image cards */
+.grid-container {
+    display: grid;  /* CSS Grid layout */
+    grid-template-columns: 1fr;  /* One column on mobile */
+    gap: 1.5rem;    /* 24px space between items */
+    margin-bottom: 2rem;  /* 32px space below */
+}
+
+/* Individual image card */
+.image-card {
+    background: var(--card-bg);  /* White/dark background */
+    padding: 1rem;       /* 16px padding inside */
+    border-radius: 1rem;  /* 16px rounded corners */
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    transition: all 0.7s ease;  /* Smooth transitions for theme */
+    position: relative;  /* For absolute children */
+    overflow: hidden;    /* Hide content outside corners */
+}
+
+/* Image card lift effect on hover */
+.image-card-hover:hover {
+    transform: translateY(-5px);  /* Lift 5px */
+    box-shadow: var(--shadow-2xl);  /* Larger shadow */
+}
+
+/* Image placeholder (where actual images would go) */
+.image-placeholder {
+    border-radius: 0.75rem;  /* 12px rounded corners */
+    
+    display: flex;              /* Flexbox for centering emoji */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    /* Pink gradient background */
+    background: linear-gradient(135deg, #ffc9d4, #ffb3c6);
+    
+    transition: all 0.3s ease;  /* Smooth transitions */
+    position: relative;  /* For absolute children */
+    overflow: hidden;    /* Hide content outside corners */
+}
+
+/* Green gradient for matcha theme */
+.theme-matcha .image-placeholder {
+    background: linear-gradient(135deg, #a7f3d0, #6ee7b7);
+}
+
+/* Purple gradient for lavender theme */
+.theme-lavender .image-placeholder {
+    background: linear-gradient(135deg, #e9d5ff, #c7d2fe);
+}
+
+/* Size variations for image placeholders */
+.image-placeholder.large {
+    height: 20rem;  /* 320px tall */
+    font-size: 5rem;  /* 80px emoji */
+}
+
+.image-placeholder.medium {
+    height: 11rem;  /* 176px tall */
+    font-size: 4rem;  /* 64px emoji */
+}
+
+.image-placeholder.small {
+    height: 7rem;   /* 112px tall */
+    font-size: 3rem;  /* 48px emoji */
+}
+
+/* Emoji inside placeholders */
+.emoji-large,
+.emoji-medium {
+    position: relative;  /* For stacking above overlay */
+    z-index: 2;         /* Above overlay */
+    transition: transform 0.3s ease;  /* Smooth rotation/scale */
+}
+
+/* Emoji spins and grows on hover */
+.image-card-hover:hover .emoji-large,
+.image-card-hover:hover .emoji-medium {
+    transform: scale(1.2) rotate(10deg);  /* 20% larger, rotated 10° */
+}
+
+/* Dark overlay that appears on hover */
+.image-overlay {
+    position: absolute;  /* Cover entire card */
+    inset: 0;           /* top, right, bottom, left all 0 */
+    
+    background: rgba(0, 0, 0, 0.7);  /* 70% black */
+    
+    display: flex;              /* Flexbox for centering text */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    opacity: 0;  /* Start invisible */
+    transition: opacity 0.3s ease;  /* Smooth fade in */
+}
+
+/* Overlay visible on card hover */
+.image-card-hover:hover .image-overlay {
+    opacity: 1;  /* Fully visible */
+}
+
+/* Text inside overlay */
+.overlay-text {
+    color: white;       /* White text on dark background */
+    font-size: 1.25rem;  /* 20px */
+    font-weight: 400;   /* Normal weight */
+}
+
+/* Right column in grid (contains multiple smaller items) */
+.grid-right {
+    display: flex;           /* Flexbox vertical layout */
+    flex-direction: column;  /* Stack items vertically */
+    gap: 1rem;              /* 16px space between items */
+}
+
+/* Container for three icon cards */
+.icon-cards {
+    display: grid;  /* CSS Grid */
+    grid-template-columns: repeat(3, 1fr);  /* 3 equal columns */
+    gap: 1rem;      /* 16px space between cards */
+}
+
+/* Individual icon card (About, Projects, Contact buttons) */
+.icon-card {
+    background: var(--card-bg-secondary);  /* Off-white/gray background */
+    border-radius: 1rem;  /* 16px rounded corners */
+    padding: 1.5rem;      /* 24px padding */
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    
+    display: flex;           /* Flexbox vertical layout */
+    flex-direction: column;  /* Stack icon and text */
+    align-items: center;     /* Center horizontally */
+    gap: 0.75rem;           /* 12px space between icon and text */
+    
+    transition: all 0.3s ease;  /* Smooth transitions */
+}
+
+/* Icon card lifts on hover */
+.icon-card:hover {
+    transform: translateY(-5px);  /* Lift 5px */
+    box-shadow: var(--shadow-2xl);  /* Larger shadow */
+}
+
+/* Wrapper for icon inside card */
+.icon-wrapper {
+    width: 3rem;   /* 48px wide */
+    height: 3rem;  /* 48px tall */
+    
+    background: var(--card-bg);  /* White/dark background */
+    border-radius: 0.75rem;  /* 12px rounded corners */
+    
+    display: flex;              /* Flexbox for centering icon */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    box-shadow: var(--shadow-sm);  /* Subtle shadow */
+    color: var(--icon-color);      /* Pink icon */
+    
+    transition: all 0.3s ease;  /* Smooth transitions */
+}
+
+/* Text label under icon */
+.icon-card span {
+    font-size: 0.875rem;  /* 14px */
+    font-weight: 300;     /* Light weight */
+    color: var(--text-primary);  /* Dark text */
+    transition: color 0.7s ease;  /* Smooth color change for themes */
+}
+
+/* Container for two small images at bottom */
+.bottom-images {
+    display: grid;  /* CSS Grid */
+    grid-template-columns: repeat(2, 1fr);  /* 2 equal columns */
+    gap: 1rem;      /* 16px space between */
+}
+
+/* =======================================================================================================================================
+   SKILLS
+   ======================================================================================================================================= */
+
+/* Skills section container */
+.skills-section {
+    margin-bottom: 2rem;  /* 32px space below */
+    padding: 2rem;        /* 32px padding inside */
+    
+    background: var(--card-bg);  /* White/dark background */
+    border-radius: 1rem;  /* 16px rounded corners */
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    
+    transition: all 0.7s ease;  /* Smooth theme transitions */
+}
+
+/* Grid for skill items */
+.skills-grid {
+    display: grid;  /* CSS Grid */
+    
+    /* Auto-fit as many columns as possible, each at least 200px wide */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    
+    gap: 1.5rem;  /* 24px space between items */
+}
+
+/* Individual skill item */
+.skill-item {
+    display: flex;           /* Flexbox vertical layout */
+    flex-direction: column;  /* Stack icon, name, bar */
+    gap: 0.5rem;            /* 8px space between elements */
+}
+
+/* Skill icon emoji */
+.skill-icon {
+    font-size: 2rem;  /* 32px */
+}
+
+/* Skill name text */
+.skill-item span {
+    font-weight: 500;  /* Medium weight */
+    color: var(--text-primary);  /* Dark text */
+}
+
+/* Skill progress bar background */
+.skill-bar {
+    height: 6px;  /* 6px tall */
+    background: var(--card-bg-secondary);  /* Light gray background */
+    border-radius: 3px;  /* Rounded ends */
+    overflow: hidden;    /* Hide progress bar overflow */
+}
+
+/* Skill progress bar fill */
+.skill-progress {
+    height: 100%;  /* Full height of bar */
+    
+    /* Gradient from accent to accent-hover */
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-hover));
+    
+    border-radius: 3px;  /* Rounded ends */
+    
+    transition: width 1s ease;  /* Smooth width animation (1 second) */
+    
+    /* Width is set inline in HTML (e.g., style="width: 95%") */
+}
+
+/* =======================================================================================================================================
+   PHOTO GRID & QUOTE
+   ======================================================================================================================================= */
+
+/* Container for photo grid and quote card */
+.photo-quote-section {
+    display: grid;  /* CSS Grid */
+    grid-template-columns: 1fr;  /* Single column on mobile */
+    gap: 1.5rem;    /* 24px space between */
+    margin-bottom: 2rem;  /* 32px space below */
+}
+
+/* Section title (used in multiple sections) */
+.section-title {
+    font-size: 1.5rem;  /* 24px */
+    font-weight: 300;   /* Light weight */
+    color: var(--text-primary);  /* Dark text */
+    margin-bottom: 1rem;  /* 16px space below */
+    font-family: var(--font-cursive);  /* Handwritten font */
+    transition: color 0.7s ease;  /* Smooth color change for themes */
+}
+
+/* 3x3 grid of emoji squares */
+.grid-3x3 {
+    display: grid;  /* CSS Grid */
+    grid-template-columns: repeat(3, 1fr);  /* 3 equal columns */
+    gap: 0.75rem;  /* 12px space between items */
+}
+
+/* Individual grid item (emoji square) */
+.grid-item {
+    background: var(--card-bg);  /* White/dark background */
+    border-radius: 0.75rem;  /* 12px rounded corners */
+    aspect-ratio: 1;  /* Square (width = height) */
+    
+    display: flex;              /* Flexbox for centering emoji */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    font-size: 2rem;  /* 32px emoji */
+    box-shadow: var(--shadow-md);  /* Shadow for depth */
+    cursor: pointer;  /* Show pointer on hover */
+    
+    transition: all 0.3s ease;  /* Smooth transitions */
+}
+
+/* Grid item lifts and grows on hover */
+.grid-item:hover {
+    transform: translateY(-5px) scale(1.05);  /* Lift 5px, grow 5% */
+    box-shadow: var(--shadow-xl);  /* Larger shadow */
+}
+
+/* Unique gradient backgrounds for each grid item */
+.grid-item:nth-child(1) { background: linear-gradient(135deg, #ffe4e6, #ffc9d4); }  /* Pink */
+.grid-item:nth-child(2) { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }  /* Green */
+.grid-item:nth-child(3) { background: linear-gradient(135deg, #fed7aa, #fcd34d); }  /* Orange */
+.grid-item:nth-child(4) { background: linear-gradient(135deg, #a7f3d0, #6ee7b7); }  /* Teal */
+.grid-item:nth-child(5) { background: linear-gradient(135deg, #ffc9d4, #fda4af); }  /* Rose */
+.grid-item:nth-child(6) { background: linear-gradient(135deg, #dbeafe, #93c5fd); }  /* Blue */
+.grid-item:nth-child(7) { background: linear-gradient(135deg, #fed7aa, #fdba74); }  /* Peach */
+.grid-item:nth-child(8) { background: linear-gradient(135deg, #fecaca, #fda4af); }  /* Red */
+.grid-item:nth-child(9) { background: linear-gradient(135deg, #fef08a, #fcd34d); }  /* Yellow */
+
+/* Quote card */
+.quote-card {
+    background: var(--card-bg);  /* White/dark background */
+    border-radius: 1rem;  /* 16px rounded corners */
+    padding: 2rem;        /* 32px padding */
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    transition: all 0.7s ease;  /* Smooth theme transitions */
+}
+
+/* "my philosophy ✨" label */
+.quote-label {
+    font-size: 0.875rem;  /* 14px */
+    font-weight: 300;     /* Light weight */
+    color: var(--accent-color);  /* Pink text */
+    margin-bottom: 0.75rem;  /* 12px space below */
+    font-family: var(--font-cursive);  /* Handwritten font */
+}
+
+/* Main quote text */
+.quote-text {
+    font-size: 1.125rem;  /* 18px */
+    font-weight: 300;     /* Light weight */
+    font-style: italic;   /* Italicized */
+    color: var(--text-primary);  /* Dark text */
+    line-height: 1.75;    /* 1.75x line height (more space between lines) */
+    margin-bottom: 1rem;  /* 16px space below */
+}
+
+/* Heart icon */
+.heart-icon {
+    color: var(--accent-color);  /* Pink heart */
+}
+
+/* Heartbeat animation applied to heart */
+.heart-beat {
+    animation: heartbeat 1.5s ease-in-out infinite;  /* Heartbeat forever */
+}
+
+/* Divider line between quote and description */
+.quote-divider {
+    height: 1px;  /* 1px tall line */
+    background: var(--card-bg-secondary);  /* Light gray */
+    margin: 1.5rem 0;  /* 24px space above and below */
+}
+
+/* Quote description text */
+.quote-description {
+    font-size: 0.875rem;  /* 14px */
+    font-weight: 300;     /* Light weight */
+    color: var(--text-secondary);  /* Medium gray */
+    line-height: 1.5;     /* 1.5x line height */
+}
+
+/* =======================================================================================================================================
+   PROJECTS
+   ======================================================================================================================================= */
+
+/* Projects section container */
+.projects-section {
+    margin-bottom: 2rem;  /* 32px space below */
+}
+
+/* Projects section title - centered */
+.projects-section .section-title {
+    text-align: center;   /* Center text */
+    font-size: 1.875rem;  /* 30px */
+    margin-bottom: 1.5rem;  /* 24px space below */
+}
+
+/* Grid for project cards */
+.projects-grid {
+    display: grid;  /* CSS Grid */
+    grid-template-columns: repeat(2, 1fr);  /* 2 equal columns */
+    gap: 1.5rem;    /* 24px space between cards */
+}
+
+/* Individual project card */
+.project-card {
+    background: var(--card-bg);  /* White/dark background */
+    padding: 0.75rem;  /* 12px padding */
+    border-radius: 0.5rem;  /* 8px rounded corners */
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    cursor: pointer;  /* Show pointer on hover */
+    transition: all 0.4s ease;  /* Smooth transitions (0.4 seconds) */
+}
+
+/* Project card grows on hover (overrides rotation transform) */
+.project-card:hover {
+    transform: scale(1.05) !important;  /* 5% larger, !important overrides rotation */
+    box-shadow: var(--shadow-2xl);  /* Larger shadow */
+}
+
+/* Slight right rotation for visual interest */
+.project-card.rotate-right {
+    transform: rotate(2deg);  /* Tilted 2° clockwise */
+}
+
+/* Slight left rotation */
+.project-card.rotate-left {
+    transform: rotate(-2deg);  /* Tilted 2° counter-clockwise */
+}
+
+/* Project image/emoji container */
+.project-image {
+    border-radius: 0.375rem;  /* 6px rounded corners */
+    height: 8rem;    /* 128px tall */
+    
+    display: flex;              /* Flexbox for centering emoji */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    font-size: 3rem;  /* 48px emoji */
+    margin-bottom: 0.5rem;  /* 8px space below */
+    
+    position: relative;  /* For absolute overlay */
+    overflow: hidden;    /* Hide overlay outside corners */
+}
+
+/* Project emoji */
+.project-emoji {
+    position: relative;  /* For stacking above overlay */
+    z-index: 2;         /* Above overlay */
+    transition: transform 0.3s ease;  /* Smooth rotation/scale */
+}
+
+/* Emoji spins and grows on card hover */
+.project-card:hover .project-emoji {
+    transform: scale(1.2) rotate(10deg);  /* 20% larger, rotated 10° */
+}
+
+/* Dark overlay with "View Details" button */
+.project-overlay {
+    position: absolute;  /* Cover entire project image */
+    inset: 0;           /* top, right, bottom, left all 0 */
+    
+    background: rgba(0, 0, 0, 0.8);  /* 80% black */
+    
+    display: flex;              /* Flexbox for centering button */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    opacity: 0;  /* Start invisible */
+    transition: opacity 0.3s ease;  /* Smooth fade in */
+}
+
+/* Overlay visible on card hover */
+.project-card:hover .project-overlay {
+    opacity: 1;  /* Fully visible */
+}
+
+/* "View Details" button inside overlay */
+.project-btn {
+    background: var(--accent-color);  /* Pink background */
+    color: white;           /* White text */
+    padding: 0.5rem 1rem;   /* 8px top/bottom, 16px left/right */
+    border-radius: 0.5rem;  /* 8px rounded corners */
+    font-size: 0.875rem;    /* 14px text */
+    font-weight: 500;       /* Medium weight */
+    transition: all 0.3s ease;  /* Smooth transitions */
+}
+
+/* Button darkens on hover */
+.project-btn:hover {
+    background: var(--accent-hover);  /* Darker pink */
+}
+
+/* Project image background colors */
+.project-pink { background: linear-gradient(135deg, #ffe4e6, #ffc9d4); }    /* Pink gradient */
+.project-green { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }   /* Green gradient */
+.project-amber { background: linear-gradient(135deg, #fed7aa, #fcd34d); }   /* Orange gradient */
+.project-emerald { background: linear-gradient(135deg, #a7f3d0, #6ee7b7); } /* Teal gradient */
+
+/* Project title text */
+.project-title {
+    text-align: center;  /* Center text */
+    font-size: 0.875rem;  /* 14px */
+    font-weight: 300;     /* Light weight */
+    color: var(--text-primary);  /* Dark text */
+    margin-bottom: 0.5rem;  /* 8px space below */
+}
+
+/* Container for technology tags */
+.project-tags {
+    display: flex;         /* Horizontal layout */
+    gap: 0.5rem;          /* 8px space between tags */
+    justify-content: center;  /* Center tags */
+    flex-wrap: wrap;      /* Wrap to multiple lines if needed */
+}
+
+/* Individual technology tag */
+.tag {
+    font-size: 0.75rem;  /* 12px */
+    padding: 0.25rem 0.5rem;  /* 4px top/bottom, 8px left/right */
+    background: var(--card-bg-secondary);  /* Light gray background */
+    color: var(--text-secondary);  /* Medium gray text */
+    border-radius: 0.25rem;  /* 4px rounded corners */
+}
+
+/* =======================================================================================================================================
+   BOTTOM SECTION
+   ======================================================================================================================================= */
+
+/* Container for stats and vibe selector */
+.bottom-section {
+    display: grid;  /* CSS Grid */
+    grid-template-columns: 1fr;  /* Single column on mobile */
+    gap: 1rem;      /* 16px space between items */
+    align-items: center;  /* Vertically center items */
+}
+
+/* Stat card (lines of code, projects completed) */
+.stat-card {
+    background: var(--card-bg);  /* White/dark background */
+    border-radius: 1rem;  /* 16px rounded corners */
+    padding: 1rem 1.5rem;  /* 16px top/bottom, 24px left/right */
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    transition: all 0.7s ease;  /* Smooth theme transitions */
+}
+
+/* Stat card lifts on hover */
+.stat-card-animated:hover {
+    transform: translateY(-5px);  /* Lift 5px */
+    box-shadow: var(--shadow-2xl);  /* Larger shadow */
+}
+
+/* Stat label text (e.g., "lines of code") */
+.stat-label {
+    font-size: 0.75rem;  /* 12px */
+    font-weight: 300;    /* Light weight */
+    color: var(--accent-color);  /* Pink text */
+    margin-bottom: 0.25rem;  /* 4px space below */
+}
+
+/* Stat value number (e.g., "12,392") */
+.stat-value {
+    font-size: 1.875rem;  /* 30px */
+    font-weight: 300;     /* Light weight */
+    color: var(--text-primary);  /* Dark text */
+}
+
+/* Vibe selector (theme switcher slider) */
+.vibe-selector {
+    background: var(--card-bg);  /* White/dark background */
+    border-radius: 9999px;  /* Pill shape (fully rounded) */
+    padding: 1rem 1.5rem;   /* 16px top/bottom, 24px left/right */
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    transition: all 0.7s ease;  /* Smooth theme transitions */
+}
+
+/* Header with label and emoji */
+.vibe-header {
+    display: flex;              /* Horizontal layout */
+    justify-content: space-between;  /* Space apart */
+    align-items: center;        /* Vertically align */
+    margin-bottom: 0.5rem;      /* 8px space below */
+}
+
+/* "vibe selector" label and emoji */
+.vibe-label,
+.vibe-emoji {
+    font-size: 0.75rem;  /* 12px */
+    font-weight: 300;    /* Light weight */
+    color: var(--text-tertiary);  /* Light gray */
+}
+
+/* Track container for slider */
+.vibe-track {
+    position: relative;  /* For absolute children (progress bar, thumb) */
+    height: 0.5rem;     /* 8px tall */
+    margin-bottom: 0.5rem;  /* 8px space below */
+}
+
+/* Progress bar fill (colored part of slider) */
+.vibe-progress {
+    height: 100%;  /* Full height of track */
+    border-radius: 9999px;  /* Fully rounded ends */
+    
+    /* Pink gradient for default theme */
+    background: linear-gradient(to right, #fbbfc5, #fda4af);
+    
+    transition: all 0.5s ease;  /* Smooth transitions (0.5 seconds) */
+    
+    /* Width updated by JavaScript based on slider position */
+}
+
+/* Green gradient for matcha theme */
+.theme-matcha .vibe-progress {
+    background: linear-gradient(to right, #86efac, #6ee7b7);
+}
+
+/* Purple gradient for lavender theme */
+.theme-lavender .vibe-progress {
+    background: linear-gradient(to right, #c084fc, #a78bfa);
+}
+
+/* Actual range input (invisible, overlaid on track) */
+.vibe-input {
+    position: absolute;  /* Position on top of track */
+    top: 0;
+    left: 0;
+    width: 100%;   /* Full width */
+    height: 100%;  /* Full height */
+    opacity: 0;    /* Invisible (but still clickable) */
+    cursor: pointer;  /* Show pointer cursor */
+    z-index: 10;   /* Above other track elements */
+}
+
+/* Custom thumb (slider handle) */
+.vibe-thumb {
+    position: absolute;  /* Position anywhere on track */
+    top: 50%;           /* Vertically centered */
+    transform: translate(-50%, -50%);  /* Perfect centering (both axes) */
+    
+    width: 1.5rem;   /* 24px wide */
+    height: 1.5rem;  /* 24px tall */
+    
+    background: var(--card-bg);  /* White/dark background */
+    border: 2px solid var(--border-color);  /* Colored border */
+    border-radius: 50%;  /* Perfect circle */
+    box-shadow: var(--shadow-lg);  /* Shadow for depth */
+    
+    pointer-events: none;  /* Don't block clicks (let them go to input) */
+    
+    transition: all 0.3s ease, left 0s;  /* Smooth transitions (except left position) */
+    
+    /* Left position updated by JavaScript */
+}
+
+/* Labels below slider (sakura 🌸 | matcha 🍵 | lavender 💜) */
+.vibe-labels {
+    display: flex;              /* Horizontal layout */
+    justify-content: space-between;  /* Space evenly */
+    font-size: 0.75rem;  /* 12px */
+    font-weight: 300;    /* Light weight */
+    color: var(--text-tertiary);  /* Light gray */
+}
+
+/* =======================================================================================================================================
+   BACK TO TOP
+   ======================================================================================================================================= */
+
+/* Back to top button (appears in bottom-right corner when scrolling) */
+.back-to-top {
+    position: fixed;  /* Fixed position (doesn't scroll with page) */
+    bottom: 2rem;    /* 32px from bottom of screen */
+    right: 2rem;     /* 32px from right of screen */
+    
+    width: 3rem;     /* 48px wide */
+    height: 3rem;    /* 48px tall */
+    
+    background: var(--accent-color);  /* Pink background */
+    color: white;    /* White arrow icon */
+    
+    border-radius: 50%;  /* Perfect circle */
+    
+    display: flex;              /* Flexbox for centering arrow */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    box-shadow: var(--shadow-xl);  /* Large shadow */
+    
+    opacity: 0;  /* Start invisible */
+    transform: translateY(100px);  /* Start 100px below (off-screen) */
+    
+    transition: all 0.3s ease;  /* Smooth transitions */
+    
+    z-index: 100;  /* Above most content */
+}
+
+/* Button visible state (JavaScript adds .show when scrolling down) */
+.back-to-top.show {
+    opacity: 1;  /* Fully visible */
+    transform: translateY(0);  /* Normal position (on-screen) */
+}
+
+/* Button hover state */
+.back-to-top:hover {
+    background: var(--accent-hover);  /* Darker pink */
+    transform: translateY(-5px);  /* Lift 5px higher */
+}
+
+/* =======================================================================================================================================
+   MODAL
+   ======================================================================================================================================= */
+
+/* Modal overlay (dark background behind modal) */
+.modal-overlay {
+    position: fixed;  /* Fixed position (covers screen) */
+    inset: 0;        /* Cover entire screen */
+    
+    background: rgba(0, 0, 0, 0.5);  /* 50% black */
+    backdrop-filter: blur(8px);      /* Blur background content */
+    
+    display: none;   /* Hidden by default */
+    align-items: center;     /* Center modal vertically */
+    justify-content: center;  /* Center modal horizontally */
+    
+    z-index: 1000;  /* Above all other content */
+    padding: 2rem;  /* 32px padding (prevents modal touching edges on mobile) */
+    
+    animation: fadeIn 0.3s ease;  /* Fade in when shown */
+}
+
+/* Modal visible state (JavaScript adds .active) */
+.modal-overlay.active {
+    display: flex;  /* Show and center modal */
+}
+
+/* Modal box */
+.modal {
+    background: var(--card-bg);  /* White/dark background */
+    border-radius: 1.5rem;  /* 24px rounded corners */
+    padding: 2rem;          /* 32px padding */
+    max-width: 42rem;       /* Never wider than 672px */
+    width: 100%;            /* Full width of container (up to max-width) */
+    box-shadow: var(--shadow-2xl);  /* Large shadow */
+    position: relative;     /* For absolute close button */
+    transition: background 0.7s ease;  /* Smooth theme transitions */
+    max-height: 90vh;       /* Never taller than 90% of screen */
+    overflow-y: auto;       /* Scrollable if content too tall */
+}
+
+/* Modal slide-up animation */
+.modal-animated {
+    animation: slideUp 0.4s ease;  /* Slide up from below */
+}
+
+/* Close button (X in top-right corner) */
+.modal-close {
+    position: absolute;  /* Position in top-right */
+    top: 1rem;          /* 16px from top */
+    right: 1rem;        /* 16px from right */
+    
+    width: 2rem;        /* 32px wide */
+    height: 2rem;       /* 32px tall */
+    border-radius: 0.5rem;  /* 8px rounded corners */
+    
+    background: var(--card-bg-secondary);  /* Light gray background */
+    color: var(--text-secondary);  /* Medium gray X */
+    
+    font-size: 1.5rem;  /* 24px × symbol */
+    
+    display: flex;              /* Flexbox for centering × */
+    align-items: center;        /* Center vertically */
+    justify-content: center;    /* Center horizontally */
+    
+    transition: all 0.3s ease;  /* Smooth transitions */
+}
+
+/* Close button hover state */
+.modal-close:hover {
+    background: var(--accent-color);  /* Pink background */
+    color: white;  /* White × */
+    transform: rotate(90deg);  /* Rotate 90° (visual feedback) */
+}
+
+/* Modal heading */
+#modal-body h2 {
+    font-size: 2.25rem;  /* 36px */
+    font-weight: 300;    /* Light weight */
+    color: var(--text-primary);  /* Dark text */
+    margin-bottom: 1rem;  /* 16px space below */
+}
+
+/* Modal paragraph text */
+#modal-body p {
+    font-weight: 300;  /* Light weight */
+    color: var(--text-secondary);  /* Medium gray */
+    line-height: 1.75;  /* 1.75x line height (more readable) */
+    margin-bottom: 1rem;  /* 16px space below */
+}
+
+/* =======================================================================================================================================
+   SCROLLBAR
+   ======================================================================================================================================= */
+
+/* Custom scrollbar for webkit browsers (Chrome, Safari, Edge) */
+
+/* Scrollbar track (background) */
+::-webkit-scrollbar {
+    width: 10px;  /* 10px wide scrollbar */
+}
+
+/* Scrollbar background */
+::-webkit-scrollbar-track {
+    background: var(--card-bg-secondary);  /* Light gray */
+}
+
+/* Scrollbar thumb (draggable part) */
+::-webkit-scrollbar-thumb {
+    background: var(--accent-color);  /* Pink */
+    border-radius: 5px;  /* Rounded ends */
+}
+
+/* Scrollbar thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);  /* Darker pink */
+}
+
+/* =======================================================================================================================================
+   RESPONSIVE
+   ======================================================================================================================================= */
+
+/* Tablet and Desktop (768px and wider) */
+@media (min-width: 768px) {
+    /* More padding on larger screens */
+    .content {
+        padding: 2rem;  /* 32px (same as mobile, could increase if desired) */
+    }
+
+    /* Larger hero text on desktop */
+    .hero-title {
+        font-size: 3.75rem;  /* 60px (larger than mobile's 48px) */
+    }
+
+    .hero-subtitle {
+        font-size: 4.5rem;  /* 72px (larger than mobile's 64px) */
+    }
+
+    /* Two-column grid layout */
+    .grid-container {
+        grid-template-columns: 5fr 7fr;  /* 5/12 left, 7/12 right (left is narrower) */
+    }
+
+    /* Photo grid and quote side-by-side */
+    .photo-quote-section {
+        grid-template-columns: 7fr 5fr;  /* 7/12 left, 5/12 right (photo grid wider) */
+    }
+
+    /* Four project cards per row */
+    .projects-grid {
+        grid-template-columns: repeat(4, 1fr);  /* 4 equal columns */
+    }
+
+    /* Three-column bottom section (stat | vibe | stat) */
+    .bottom-section {
+        grid-template-columns: 3fr 6fr 3fr;  /* Stats narrow, vibe selector wide */
+    }
+
+    /* Larger stat numbers on desktop */
+    .stat-value {
+        font-size: 2.25rem;  /* 36px (larger than mobile's 30px) */
+    }
+
+    /* Taller large image on desktop */
+    .image-placeholder.large {
+        height: 24rem;  /* 384px (taller than mobile's 320px) */
+    }
+}
+
+/* Mobile (768px and narrower) */
+@media (max-width: 768px) {
+    /* Header wraps to multiple rows on mobile */
+    .header {
+        flex-wrap: wrap;  /* Allow items to wrap */
+        padding: 1rem;    /* 16px padding */
+    }
+    
+    /* Search bar moves to its own row */
+    .search-container {
+        order: 3;     /* Move to bottom (after dots and icons) */
+        width: 100%;  /* Full width */
+        margin-top: 0.5rem;  /* 8px space above */
+    }
+    
+    /* Mascot no longer floats (moves to flow of content) */
+    .mascot-wrapper {
+        position: static;  /* Normal flow (not absolute) */
+        margin-bottom: 1rem;  /* 16px space below */
+        display: flex;     /* Flexbox for centering */
+        justify-content: center;  /* Center horizontally */
+    }
+    
+    /* Smaller mascot on mobile */
+    .mascot {
+        width: 5rem;   /* 80px (smaller than desktop's 96px) */
+        height: 5rem;  /* 80px */
+        font-size: 2.5rem;  /* 40px emoji (smaller than desktop's 48px) */
+    }
+    
+    /* Smaller hero text on mobile */
+    .hero-title {
+        font-size: 2rem;  /* 32px */
+    }
+    
+    .hero-subtitle {
+        font-size: 2.5rem;  /* 40px */
+    }
+    
+    /* Less gap between icon cards */
+    .icon-cards {
+        gap: 0.5rem;  /* 8px (smaller than desktop's 16px) */
+    }
+    
+    /* Less padding in icon cards */
+    .icon-card {
+        padding: 1rem 0.5rem;  /* 16px top/bottom, 8px left/right */
+    }
+    
+    /* Two project cards per row on mobile */
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);  /* 2 columns */
+    }
+}
+
+/* Small mobile (480px and narrower) */
+@media (max-width: 480px) {
+    /* Even smaller hero text on very small screens */
+    .hero-title {
+        font-size: 1.5rem;  /* 24px */
+    }
+    
+    .hero-subtitle {
+        font-size: 2rem;  /* 32px */
+    }
+    
+    /* Single column for projects on very small screens */
+    .projects-grid {
+        grid-template-columns: 1fr;  /* 1 column */
+    }
+    
+    /* Single column for bottom section on very small screens */
+    .bottom-section {
+        grid-template-columns: 1fr;  /* 1 column */
+    }
+}
+
+/* Accessibility - Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    /* Disable all animations for accessibility */
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;  /* Nearly instant (not 0 to avoid bugs) */
+        animation-iteration-count: 1 !important;  /* Run once only */
+        transition-duration: 0.01ms !important;   /* Nearly instant transitions */
+    }
+}
+
+/* Focus visible - Custom focus outline for keyboard navigation */
+:focus-visible {
+    outline: 2px solid var(--accent-color);  /* 2px pink outline */
+    outline-offset: 2px;  /* 2px gap between outline and element */
+}
